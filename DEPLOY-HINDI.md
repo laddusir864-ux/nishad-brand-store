@@ -23,3 +23,12 @@ After Render gives the service URL, set the webhook URL to:
 2. Real payment के लिए `rzp_live_...` LIVE keys इस्तेमाल करें; Test Mode keys से live money collect नहीं होगी.
 3. Admin → Store Settings में `UPI ID / VPA` केवल fallback के लिए है.
 4. UPI webhook में payment events enable रखें ताकि captured QR payments जल्दी `payment_received` बनें. Server polling भी backup verification करता है.
+
+
+### Cloudflare Turnstile (existing widget)
+Render Environment Variables में ये values रखें:
+- `CLOUDFLARE_TURNSTILE_SITE_KEY`: Cloudflare widget की Site Key
+- `CLOUDFLARE_TURNSTILE_SECRET_KEY`: उसी widget की Secret Key (इसे सार्वजनिक न करें)
+- `TURNSTILE_HOSTNAMES`: `laddusingh.online,www.laddusingh.online,nishad-brand-v0bf.onrender.com`
+
+Backend Siteverify response में hostname को इस allow-list से मिलाता है। Secret Key केवल Render में रखें, GitHub या चैट में नहीं।
