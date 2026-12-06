@@ -8,14 +8,10 @@
       <p>Fast • Secure • Verified ID Store</p>
     </div>
   </div>
-  <nav id="sideQuickNav" class="side-quick-nav" aria-label="Main navigation">
-    <button id="sideMenuToggle" class="side-menu-toggle" type="button" aria-expanded="false" aria-controls="sideNavItems" onclick="toggleSideMenu()"><span class="menu-toggle-icon" aria-hidden="true">☰</span><b>MENU</b></button>
-    <div id="sideNavItems" class="side-nav-items" aria-hidden="true">
-      <button id="homeBtn" class="side-nav-btn home-nav-btn is-selected" type="button" onclick="openHomeSection()"><span aria-hidden="true">⌂</span><b>HOME</b></button>
-      <button id="findIdBtn" class="side-nav-btn find-id-btn" type="button" onclick="openManageSection('utrCheckSection')"><span aria-hidden="true">⌕</span><b>FIND</b></button>
-      <button id="bonusBtn" class="side-nav-btn bonus-btn" type="button" onclick="openManageSection('bonusClaimSection')"><span aria-hidden="true">🎁</span><b>BONUS</b></button>
-    </div>
-  </nav>
+  <div class="header-actions main-actions" aria-label="Find ID and Bonus">
+    <button id="findIdBtn" class="manage-btn find-id-btn" type="button" onclick="openManageSection('utrCheckSection')">🔎 Find ID</button>
+    <button id="bonusBtn" class="manage-btn bonus-btn" type="button" onclick="openManageSection('bonusClaimSection')">🎁 Bonus</button>
+  </div>
 </header>
 <main>
 <section id="store" class="store-section">
@@ -58,14 +54,13 @@
 <footer class="site-footer">NISHAD BRAND • Secure & Verified ID Store</footer><div id="modal" class="modal hidden"><div class="qr-box">
   <button class="close" onclick="closePay()">×</button>
   <div class="qr-head"><h2 id="siteNamePay">NISHAD BRAND</h2><div class="pay-title">UPI PAYMENT</div><div id="payText"></div></div>
-  <div id="qrLoading" class="qr-loading" role="status" aria-live="polite"><span class="qr-loading-spinner" aria-hidden="true"></span><b>QR तैयार हो रहा है…</b><small>कृपया थोड़ा इंतज़ार करें</small></div>
   <div id="qrBox" class="qr-area hidden">
     <div class="scan-title">Scan with any <b>UPI app</b></div>
     <div class="qr-frame"><img id="qrImage" alt="Secure UPI QR"></div><a id="qrDownload" class="qr-download hidden" href="#" download="NISHAD-BRAND-UPI-QR.png">⬇ Download QR</a>
     <div class="upi-apps">GPay&nbsp; • &nbsp;PhonePe&nbsp; • &nbsp;Paytm&nbsp; • &nbsp;BHIM&nbsp; • &nbsp;and more</div><a id="upiOpen" class="upi-open hidden" href="#">↗ Open UPI App &amp; Pay</a>
     <div class="qr-timer">QR valid for <b id="timer">05:00</b></div>
   </div>
-  <div id="verifyNote" class="verify-note hidden"><b>Payment करें और UTR / Transaction ID नीचे submit करें.</b></div><div id="utrBox" class="utr-box hidden"><input id="utrInput" placeholder="Enter UTR / Transaction ID" maxlength="35" inputmode="text" autocomplete="off"><div id="turnstileBox" class="turnstile-box"></div><button id="utrBtn" onclick="submitUTR()">Submit UTR</button><div id="utrMsg"></div></div>
+  <div class="verify-note"><b>Payment करें और UTR / Transaction ID नीचे submit करें.</b></div><div id="utrBox" class="utr-box"><input id="utrInput" placeholder="Enter UTR / Transaction ID" maxlength="35" inputmode="text" autocomplete="off"><div id="turnstileBox" class="turnstile-box"></div><button id="utrBtn" onclick="submitUTR()">Submit UTR</button><div id="utrMsg"></div></div>
   <div id="payStatus" class="qr-status">QR तैयार हो रहा है…</div>
 </div></div>
-<script src="app.js?v=44.74"></script></body></html>
+<script src="app.js?v=44.69"></script></body></html>
