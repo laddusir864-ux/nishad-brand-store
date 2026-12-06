@@ -256,8 +256,21 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 
 
+// V44.76: single MENU toggle reveals the three navigation actions.
+function toggleSideMenu(force){
+  const nav=document.getElementById('sideQuickNav');
+  const toggle=document.getElementById('sideMenuToggle');
+  const items=document.getElementById('sideNavItems');
+  if(!nav || !toggle || !items) return;
+  const isOpen=typeof force==='boolean' ? force : !nav.classList.contains('menu-open');
+  nav.classList.toggle('menu-open',isOpen);
+  toggle.setAttribute('aria-expanded',String(isOpen));
+  items.setAttribute('aria-hidden',String(!isOpen));
+}
+
 // V44.73: side navigation for Home, Find ID and Bonus.
 function openHomeSection(){
+  toggleSideMenu(false);
   document.querySelectorAll('.manage-panel').forEach(panel=>{
     panel.classList.remove('active','panel-replay');
     panel.setAttribute('aria-hidden','true');
@@ -271,6 +284,7 @@ function openHomeSection(){
 
 // V44.73: animated Find ID and Bonus panels
 function openManageSection(id, forceOpen=false){
+  toggleSideMenu(false);
   const target=document.getElementById(id);
   if(!target) return;
   const alreadyOpen=target.classList.contains('active');

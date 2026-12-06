@@ -8,10 +8,13 @@
       <p>Fast • Secure • Verified ID Store</p>
     </div>
   </div>
-  <nav class="side-quick-nav" aria-label="Main navigation">
-    <button id="homeBtn" class="side-nav-btn home-nav-btn is-selected" type="button" onclick="openHomeSection()"><span aria-hidden="true">⌂</span><b>HOME</b></button>
-    <button id="findIdBtn" class="side-nav-btn find-id-btn" type="button" onclick="openManageSection('utrCheckSection')"><span aria-hidden="true">⌕</span><b>FIND</b></button>
-    <button id="bonusBtn" class="side-nav-btn bonus-btn" type="button" onclick="openManageSection('bonusClaimSection')"><span aria-hidden="true">🎁</span><b>BONUS</b></button>
+  <nav id="sideQuickNav" class="side-quick-nav" aria-label="Main navigation">
+    <button id="sideMenuToggle" class="side-menu-toggle" type="button" aria-expanded="false" aria-controls="sideNavItems" onclick="toggleSideMenu()"><span class="menu-toggle-icon" aria-hidden="true">☰</span><b>MENU</b></button>
+    <div id="sideNavItems" class="side-nav-items" aria-hidden="true">
+      <button id="homeBtn" class="side-nav-btn home-nav-btn is-selected" type="button" onclick="openHomeSection()"><span aria-hidden="true">⌂</span><b>HOME</b></button>
+      <button id="findIdBtn" class="side-nav-btn find-id-btn" type="button" onclick="openManageSection('utrCheckSection')"><span aria-hidden="true">⌕</span><b>FIND</b></button>
+      <button id="bonusBtn" class="side-nav-btn bonus-btn" type="button" onclick="openManageSection('bonusClaimSection')"><span aria-hidden="true">🎁</span><b>BONUS</b></button>
+    </div>
   </nav>
 </header>
 <main>
