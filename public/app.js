@@ -256,7 +256,20 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 
 
-// V44.69: animated Find ID and Bonus panels
+// V44.73: side navigation for Home, Find ID and Bonus.
+function openHomeSection(){
+  document.querySelectorAll('.manage-panel').forEach(panel=>{
+    panel.classList.remove('active','panel-replay');
+    panel.setAttribute('aria-hidden','true');
+  });
+  document.body.classList.remove('manage-view');
+  document.getElementById('homeBtn')?.classList.add('is-selected');
+  document.getElementById('findIdBtn')?.classList.remove('is-selected');
+  document.getElementById('bonusBtn')?.classList.remove('is-selected');
+  document.getElementById('store')?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// V44.73: animated Find ID and Bonus panels
 function openManageSection(id, forceOpen=false){
   const target=document.getElementById(id);
   if(!target) return;
@@ -270,6 +283,7 @@ function openManageSection(id, forceOpen=false){
   });
   // Show only the requested Find ID / Bonus panel; hide the ID purchase cards.
   document.body.classList.toggle('manage-view',shouldOpen);
+  document.getElementById('homeBtn')?.classList.toggle('is-selected',!shouldOpen);
   document.getElementById('findIdBtn')?.classList.toggle('is-selected',shouldOpen && id==='utrCheckSection');
   document.getElementById('bonusBtn')?.classList.toggle('is-selected',shouldOpen && id==='bonusClaimSection');
   if(!shouldOpen){

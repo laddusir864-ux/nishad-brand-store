@@ -1217,3 +1217,14 @@ body.manage-view #utrCheckSection .utr-fetch-button span:last-child{display:inli
 /* Clear, compact invalid-UTR feedback */
 .invalid-utr-retry{background:linear-gradient(135deg,#fff7ed 0%,#fff1f2 100%);border:1px solid #fb7185!important;border-left:5px solid #e11d48!important;border-radius:14px!important;color:#9f1239!important;padding:14px 16px!important;line-height:1.5;box-shadow:0 5px 18px rgba(225,29,72,.09)}
 .invalid-utr-retry b{color:#be123c!important}
+
+
+/* V44.73 — fixed side navigation with slide-in panel motion */
+.side-quick-nav{position:fixed;z-index:120;left:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:9px;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:rgba(8,18,40,.88);box-shadow:0 16px 42px rgba(2,6,23,.28);backdrop-filter:blur(14px)}
+.side-nav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:66px;min-height:62px;padding:8px 5px;border:1px solid rgba(255,255,255,.18)!important;border-radius:13px!important;color:#fff!important;font-size:10px!important;font-weight:950!important;letter-spacing:.04em;cursor:pointer;white-space:nowrap;box-shadow:0 7px 18px rgba(2,6,23,.2);transition:transform .22s ease,filter .22s ease,box-shadow .22s ease,background .22s ease}
+.side-nav-btn span{font-size:22px;line-height:1.1}.side-nav-btn:hover,.side-nav-btn.is-selected{transform:translateX(4px);filter:brightness(1.12);box-shadow:0 10px 24px rgba(2,6,23,.32)}
+.home-nav-btn{background:linear-gradient(135deg,#0f766e,#0891b2)!important}.find-id-btn{background:linear-gradient(120deg,#4f46e5,#2563eb,#7c3aed)!important}.bonus-btn{background:linear-gradient(120deg,#f59e0b,#f97316,#ef4444)!important}
+.manage-panel.active,.manage-panel.panel-replay{animation:managePanelSlideIn .48s cubic-bezier(.2,.8,.2,1) both}
+@keyframes managePanelSlideIn{from{opacity:0;transform:translateX(-34px) scale(.985);filter:blur(3px)}to{opacity:1;transform:translateX(0) scale(1);filter:blur(0)}}
+@media(max-width:600px){.side-quick-nav{left:5px;top:auto;bottom:16px;transform:none;flex-direction:row;gap:5px;padding:6px;border-radius:15px}.side-nav-btn{width:58px;min-height:54px;padding:6px 3px;font-size:9px!important;border-radius:11px!important}.side-nav-btn span{font-size:19px}.side-nav-btn:hover,.side-nav-btn.is-selected{transform:translateY(-3px)}body{padding-bottom:82px}}
+@media(prefers-reduced-motion:reduce){.side-nav-btn,.manage-panel.active,.manage-panel.panel-replay{transition:none!important;animation:none!important}}

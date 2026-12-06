@@ -8,10 +8,11 @@
       <p>Fast • Secure • Verified ID Store</p>
     </div>
   </div>
-  <div class="header-actions main-actions" aria-label="Find ID and Bonus">
-    <button id="findIdBtn" class="manage-btn find-id-btn" type="button" onclick="openManageSection('utrCheckSection')">🔎 Find ID</button>
-    <button id="bonusBtn" class="manage-btn bonus-btn" type="button" onclick="openManageSection('bonusClaimSection')">🎁 Bonus</button>
-  </div>
+  <nav class="side-quick-nav" aria-label="Main navigation">
+    <button id="homeBtn" class="side-nav-btn home-nav-btn is-selected" type="button" onclick="openHomeSection()"><span aria-hidden="true">⌂</span><b>HOME</b></button>
+    <button id="findIdBtn" class="side-nav-btn find-id-btn" type="button" onclick="openManageSection('utrCheckSection')"><span aria-hidden="true">⌕</span><b>FIND</b></button>
+    <button id="bonusBtn" class="side-nav-btn bonus-btn" type="button" onclick="openManageSection('bonusClaimSection')"><span aria-hidden="true">🎁</span><b>BONUS</b></button>
+  </nav>
 </header>
 <main>
 <section id="store" class="store-section">
@@ -63,4 +64,4 @@
   <div class="verify-note"><b>Payment करें और UTR / Transaction ID नीचे submit करें.</b></div><div id="utrBox" class="utr-box"><input id="utrInput" placeholder="Enter UTR / Transaction ID" maxlength="35" inputmode="text" autocomplete="off"><div id="turnstileBox" class="turnstile-box"></div><button id="utrBtn" onclick="submitUTR()">Submit UTR</button><div id="utrMsg"></div></div>
   <div id="payStatus" class="qr-status">QR तैयार हो रहा है…</div>
 </div></div>
-<script src="app.js?v=44.69"></script></body></html>
+<script src="app.js?v=44.73"></script></body></html>
