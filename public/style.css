@@ -1259,3 +1259,16 @@ body.manage-view #utrCheckSection .utr-fetch-button span:last-child{display:inli
  .menu-toggle-icon{font-size:17px!important}
  .side-nav-items{top:calc(100% + 8px)!important;right:0!important;left:auto!important}
 }
+
+
+/* Small animated loader shown briefly while a Buy Now order QR is created */
+.qr-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:112px;padding:18px 12px;text-align:center;color:#1e40af;animation:qrLoadIn .22s ease-out both}
+.qr-loading.hidden{display:none!important}
+.qr-loading b{font-size:14px;font-weight:900}
+.qr-loading small{font-size:11px;color:#64748b;font-weight:600}
+.qr-loading-spinner{width:25px;height:25px;border:3px solid #dbeafe;border-top-color:#2563eb;border-right-color:#0891b2;border-radius:50%;animation:qrSpin .72s linear infinite}
+.qr-loading-error{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#fee2e2;color:#b91c1c;font-weight:900}
+.qr-retry{border:0;border-radius:9px;padding:7px 13px;background:#1d4ed8;color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+@keyframes qrSpin{to{transform:rotate(360deg)}}
+@keyframes qrLoadIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.qr-loading,.qr-loading-spinner{animation:none}}
