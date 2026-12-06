@@ -1272,3 +1272,15 @@ body.manage-view #utrCheckSection .utr-fetch-button span:last-child{display:inli
 @keyframes qrSpin{to{transform:rotate(360deg)}}
 @keyframes qrLoadIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.qr-loading,.qr-loading-spinner{animation:none}}
+
+/* V44.78 — faster mobile menu response */
+@media (max-width:600px){
+  .side-nav-items{
+    transition: opacity .12s ease-out, transform .12s ease-out, max-height .12s ease-out, visibility .12s ease-out !important;
+    backdrop-filter:none !important;
+    -webkit-backdrop-filter:none !important;
+  }
+  .side-quick-nav.menu-open .menu-toggle-icon{
+    transition:transform .12s ease-out !important;
+  }
+}
